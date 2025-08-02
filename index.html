@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2 text-center">
+        <h1 class="mb-4">TANDAO</h1>
+        <p class="lead">Analyze your social media performance with powerful insights</p>
+        
+        <div class="card mt-5">
+            <div class="card-body">
+                <h5 class="card-title">Get Started</h5>
+                <p class="card-text">Choose how you want to analyze your social media data:</p>
+                
+                <div class="d-grid gap-3">
+                    <a href="{{ url_for('analyze') }}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-upload"></i> Upload Data File
+                    </a>
+                    <a href="{{ url_for('analyze') }}" class="btn btn-success btn-lg">
+                        <i class="bi bi-person"></i> Use Social Media Handle
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

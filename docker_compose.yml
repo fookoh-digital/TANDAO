@@ -1,0 +1,87 @@
+version: '3.8'
+
+services:
+  tandao:
+    build: .
+    image: tandao/app:${TAG:-latest}
+    container_name: tandao-web
+    hostname: tandao-web
+    ports:
+      - "8000:8000"
+    environment:
+      - FLASK_ENV=production
+      - DATABASE_URL=postgresql://${DB_USER:-tandao}:${DB_PASSWORD}@tandao-db:5432/${DB_NAME:-tandao_db}
+      - REDIS_URL=redis://tandao-redis:6379/0
+      - SERVER_NAME=${DOMAIN:-tandao.example.com}
+    depends_on:
+      - tandao-db
+      - tandao-redis
+    volumes:
+      - tandao-logs:/var/log/tandao
+      - tandao-uploads:/app/uploads
+    restart: unless-stopped
+    networks:
+      - tandao-net
+
+  tandao-db:
+    image: postgres:13-alpine
+    container_name: tandao-db
+    hostname: tandao-db
+    environment:
+      - POSTGRES_USER=${DB_USER:-tandao}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=${DB_NAME:-tandao_db}
+    volumes:
+      - tandao-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-tandao}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - tandao-net
+
+  tandao-redis:
+    image: redis:6-alpine
+    container_name: tandao-redis
+    hostname: tandao-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - tandao-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - tandao-net
+
+  tandao-celery:
+    image: tandao/app:${TAG:-latest}
+    container_name: tandao-celery
+    hostname: tandao-celery
+    command: celery -A app.celery worker --loglevel=info --concurrency=4
+    environment:
+      - FLASK_ENV=production
+      - DATABASE_URL=postgresql://${DB_USER:-tandao}:${DB_PASSWORD}@tandao-db:5432/${DB_NAME:-tandao_db}
+      - REDIS_URL=redis://tandao-redis:6379/0
+    depends_on:
+      - tandao-db
+      - tandao-redis
+    volumes:
+      - tandao-logs:/var/log/tandao
+      - tandao-uploads:/app/uploads
+    restart: unless-stopped
+    networks:
+      - tandao-net
+
+volumes:
+  tandao-pgdata:
+  tandao-redis-data:
+  tandao-logs:
+  tandao-uploads:
+
+networks:
+  tandao-net:
+    driver: bridge

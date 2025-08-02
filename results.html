@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">Analysis Results</h2>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>Basic Statistics</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Platform:</strong> {{ platform }}</p>
+                        <p><strong>Total Posts:</strong> {{ basic_stats.total_posts }}</p>
+                        {% if basic_stats.date_range %}
+                        <p><strong>Date Range:</strong> {{ basic_stats.date_range.start }} to {{ basic_stats.date_range.end }}</p>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        {% if basic_stats.platform_specific %}
+                            {% if platform == 'Twitter' %}
+                                <p><strong>Avg Retweets:</strong> {{ basic_stats.platform_specific.avg_retweets }}</p>
+                                <p><strong>Avg Favorites:</strong> {{ basic_stats.platform_specific.avg_favorites }}</p>
+                            {% elif platform == 'Instagram' %}
+                                <p><strong>Avg Likes:</strong> {{ basic_stats.platform_specific.avg_likes }}</p>
+                                <p><strong>Avg Comments:</strong> {{ basic_stats.platform_specific.avg_comments }}</p>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3>Sentiment Analysis</h3>
+                    </div>
+                    <div class="card-body">
+                        {% if sentiment %}
+                            <div class="mb-3">
+                                <p><strong>Positive:</strong> {{ sentiment.get('Positive', 0) }}</p>
+                                <p><strong>Neutral:</strong> {{ sentiment.get('Neutral', 0) }}</p>
+                                <p><strong>Negative:</strong> {{ sentiment.get('Negative', 0) }}</p>
+                            </div>
+                        {% else %}
+                            <p>No sentiment data available</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3>Word Cloud</h3>
+                    </div>
+                    <div class="card-body text-center">
+                        {% if wordcloud %}
+                            <img src="data:image/png;base64,{{ wordcloud }}" class="img-fluid" alt="Word Cloud">
+                        {% else %}
+                            <p>No word cloud available</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3>Posting Activity Over Time</h3>
+                    </div>
+                    <div class="card-body text-center">
+                        {% if temporal_plot %}
+                            <img src="data:image/png;base64,{{ temporal_plot }}" class="img-fluid" alt="Temporal Activity">
+                        {% else %}
+                            <p>No temporal data available</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3>Engagement Over Time</h3>
+                    </div>
+                    <div class="card-body text-center">
+                        {% if engagement_plot %}
+                            <img src="data:image/png;base64,{{ engagement_plot }}" class="img-fluid" alt="Engagement">
+                        {% else %}
+                            <p>No engagement data available</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="{{ url_for('analyze') }}" class="btn btn-primary">New Analysis</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

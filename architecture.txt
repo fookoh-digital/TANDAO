@@ -1,0 +1,24 @@
+TANDAO/
+├── .env                     # Environment variables
+├── app/                     # Application code
+│   ├── __init__.py          # App factory
+│   ├── config.py            # Configuration
+│   ├── models.py            # Database models
+│   ├── auth/                # Authentication
+│   ├── api/                 # API routes
+│   ├── web/                 # Web routes
+│   ├── services/            # Business logic
+│   │   ├── twitter.py       # Twitter service
+│   │   ├── instagram.py     # Instagram service
+│   │   └── analytics.py     # Analytics engine
+│   ├── static/              # Static files
+│   ├── templates/           # Jinja2 templates
+│   └── utils/               # Utilities
+├── migrations/              # Database migrations
+├── tests/                   # Unit tests
+├── requirements.txt         # Production dependencies
+├── requirements-dev.txt     # Development dependencies
+├── docker-compose.yml       # Docker setup
+├── Dockerfile               # Docker configuration
+├── gunicorn.conf.py         # Production WSGI server
+└── scripts/                 # Deployment scripts

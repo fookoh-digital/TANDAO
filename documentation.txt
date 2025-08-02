@@ -1,0 +1,265 @@
+TANDAO Documentation
+
+Table of Contents
+1. [Overview](#overview)
+2. [Getting Started](#getting-started)
+   - [System Requirements](#system-requirements)
+   - [Installation](#installation)
+   - [Configuration](#configuration)
+3. [User Guide](#user-guide)
+   - [Account Management](#account-management)
+   - [Social Media Analysis](#social-media-analysis)
+   - [Dashboard Features](#dashboard-features)
+   - [Team Collaboration](#team-collaboration)
+4. [API Documentation](#api-documentation)
+5. [Administration](#administration)
+6. [Troubleshooting](#troubleshooting)
+7. [FAQs](#faqs)
+8. [License](#license)
+
+Overview
+
+TANDAO (Trend Analysis and Network Discovery for Online Analytics) is a comprehensive social media analytics platform that enables users to:
+
+- Analyze performance across multiple social platforms (Twitter, Instagram, Facebook)
+- Gain insights through sentiment analysis, engagement metrics, and network mapping
+- Collaborate with team members on analytics projects
+- Schedule regular reports and monitor trends over time
+
+![TANDAO Architecture Diagram](https://example.com/tandao-architecture.png)
+
+Getting Started
+
+System Requirements
+
+- Production Environment:
+  - Docker Engine 20.10+
+  - 4GB RAM minimum (8GB recommended)
+  - 2 CPU cores minimum (4 recommended)
+  - 20GB disk space
+
+- Development Environment:
+  - Python 3.9+
+  - PostgreSQL 13+
+  - Redis 6+
+  - Node.js 16+ (for frontend assets)
+
+Installation
+
+Docker Deployment (Recommended)
+
+```bash
+Clone the repository
+git clone https://github.com/tandao-analytics/tandao.git
+cd tandao
+
+Copy example environment file
+cp .env.example .env
+
+ Edit the configuration
+nano .env
+
+Start the services
+docker-compose up -d
+```
+
+Manual Installation
+
+```bash
+Create virtual environment
+python -m venv venv
+source venv/bin/activate
+
+Install dependencies
+pip install -r requirements.txt
+
+Set up database
+flask db upgrade
+
+Run the application
+gunicorn --bind 0.0.0.0:8000 "app:create_app()"
+```
+
+Configuration
+
+Key environment variables:
+
+```ini
+Database
+DATABASE_URL=postgresql://user:password@localhost/tandao
+
+Redis
+REDIS_URL=redis://localhost:6379/0
+
+Social Media APIs
+TWITTER_API_KEY=your_key
+TWITTER_API_SECRET=your_secret
+
+Security
+SECRET_KEY=your-secret-key
+SESSION_COOKIE_SECURE=True
+```
+
+User Guide
+
+Account Management
+
+Creating an Account
+1. Navigate to `/register`
+2. Enter your email, username, and password
+3. Verify your email (link sent to your inbox)
+
+Resetting Password
+1. Click "Forgot Password" on login page
+2. Enter your registered email
+3. Follow instructions in the reset email
+
+Social Media Analysis
+
+Analyzing a Twitter Profile
+1. From Dashboard, click "New Analysis"
+2. Select "Twitter" as platform
+3. Enter the handle (without @)
+4. Choose analysis parameters:
+   - Number of posts (max 200)
+   - Include retweets (yes/no)
+   - Time period (optional)
+
+Uploading Data Files
+Supported formats:
+- CSV (specific format required)
+- JSON (Twitter API export)
+
+```csv
+post_id,created_at,text,likes,retweets
+12345,2023-01-01,"Example post",42,12
+```
+
+Dashboard Features
+
+Key Metrics
+- Engagement Rate: (Likes + Comments + Shares) / Impressions
+- Sentiment Score: -1 (negative) to +1 (positive)
+- Peak Activity: Times with highest engagement
+
+Visualization Tools
+1. Word Clouds: Highlight most frequent terms
+2. Network Graphs: Visualize mention relationships
+3. Time Series: Track metrics over time
+
+Team Collaboration
+
+Creating a Team
+1. Navigate to "Teams" in sidebar
+2. Click "Create New Team"
+3. Add members by their TANDAO username
+
+Sharing Analysis
+1. Open an analysis report
+2. Click "Share" button
+3. Select team members and permission level:
+   - Viewer (read-only)
+   - Editor (can modify)
+
+API Documentation
+
+Base URL: `https://your-instance.com/api/v1`
+
+Authentication
+```http
+POST /auth/token
+Content-Type: application/json
+
+{
+  "username": "your_username",
+  "password": "your_password"
+}
+```
+
+Response:
+```json
+{
+  "access_token": "JWT_TOKEN",
+  "expires_in": 3600
+}
+```
+
+Example Endpoints
+
+Get Analysis Results
+```http
+GET /analyses/{id}
+Authorization: Bearer JWT_TOKEN
+```
+
+Create New Analysis
+```http
+POST /analyses
+Content-Type: application/json
+Authorization: Bearer JWT_TOKEN
+
+{
+  "platform": "twitter",
+  "handle": "exampleuser",
+  "parameters": {
+    "max_posts": 100,
+    "include_retweets": false
+  }
+}
+```
+
+Administration
+
+CLI Commands
+```bash
+Create admin user
+flask create-admin admin@example.com password
+
+Initialize database
+flask db upgrade
+
+Run background worker
+celery -A app.celery worker --loglevel=info
+```
+
+Admin Dashboard Features
+- User management
+- System monitoring
+- API key rotation
+- Usage analytics
+
+Troubleshooting
+
+Common Issues
+
+Twitter API Errors
+- Error 429: Rate limit exceeded
+  - Solution: Wait 15 minutes or upgrade API tier
+
+Instagram Login Issues
+- "Challenge required" error
+  - Solution: Manually log in via browser first
+
+Database Connection Problems
+- Check PostgreSQL logs
+- Verify connection string format:
+  `postgresql://user:password@host:port/database`
+
+FAQs
+
+Q: How often is data refreshed?
+A: Real-time for new analyses, cached for 24 hours unless manually refreshed.
+
+Q: Can I export my data?
+A: Yes, all analyses can be exported as PDF, CSV, or JSON.
+
+Q: Is there a mobile app?
+A: Not currently, but the web interface is mobile-responsive.
+
+License
+
+TANDAO is released under the AGPL-3.0 License. Commercial licenses available for enterprise use.
+
+---
+
+This documentation is also available in interactive format within the TANDAO application under Help > Documentation. For support, contact support@tandao-analytics.com.

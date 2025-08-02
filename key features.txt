@@ -1,0 +1,35 @@
+## Key Features of the Web App
+
+1. **Multiple Data Sources**:
+   - Upload CSV/JSON files with social media data
+   - Directly analyze Twitter and Instagram profiles by handle
+
+2. **Comprehensive Analysis**:
+   - Basic statistics (post count, date range, engagement metrics)
+   - Sentiment analysis (positive/neutral/negative)
+   - Word cloud visualization
+   - Temporal activity patterns
+   - Engagement trends
+
+3. **User-Friendly Interface**:
+   - Tab-based navigation
+   - Responsive design
+   - Visualizations embedded in the results page
+
+4. **Extensible Architecture**:
+   - Easy to add new social media platforms
+   - Simple to extend with additional analytics features
+
+## Notes
+
+1. For Twitter API access, you'll need to create a developer account and get API keys from [Twitter Developer Portal](https://developer.twitter.com/).
+
+2. Instagram scraping has limitations due to their API restrictions. The current implementation uses Instaloader which may require login credentials for private profiles.
+
+3. For production use:
+   - Store API keys securely using environment variables
+   - Implement proper error handling
+   - Add user authentication
+   - Consider adding rate limiting for API calls
+
+This web application provides a complete solution for social media analytics that can be deployed and extended based on specific requirements.
